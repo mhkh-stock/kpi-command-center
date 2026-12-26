@@ -13,7 +13,7 @@
     "screenshots": "node scripts/visual-proof.mjs"
   },
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dependencies": {
     "pg": "^8.13.0"
   }

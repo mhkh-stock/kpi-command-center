@@ -4,10 +4,9 @@ Governed KPI definitions over your own CSV data — upload a dataset,
 define each KPI once (formula, grain, owner, target), and every
 dashboard number, trend, breakdown and export comes from that one
 definition. Built by Muhammad Hashir (Data Analyst portfolio,
-github.com/mhkh-stock). Publishes Sat 26 Dec 2026 on Vercel + Neon
-Postgres; this README is written at deep-review release prep (25 Dec 2026, v1.0.0)
-and the live URL is added at publish — no live link is claimed before
-it exists.
+github.com/mhkh-stock). **Live: https://kpi-command-center-mauve.vercel.app**
+(v1.0.1, published Sat 26 Dec 2026 on Vercel + Neon Postgres, Singapore;
+repo https://github.com/mhkh-stock/kpi-command-center).
 
 ## What it does
 
@@ -41,7 +40,7 @@ data, labelled SAMPLE everywhere — never a real business.
 ## Run locally
 
 ```bash
-npm test          # node --test, 81/81 at v1.0.0
+npm test          # node --test, 81/81
 npm run dev       # local harness mirroring Vercel headers/rewrites
 npm run screenshots   # headless-Chrome visual proof of all 4 views
 ```
@@ -57,8 +56,11 @@ Postgres) it bootstraps `db/schema.sql` idempotently and persists.
 - KPI formulas are a governed whitelist, not free SQL — by design.
 - Compute fetches rows (≤50k cap) and aggregates in JS; no SQL-side
   aggregation in v1.
-- The Postgres path is fake-pool unit-tested until first Neon deploy
-  (26 Dec 2026), when live syntax/persistence proof is recorded.
+- The Postgres path was fake-pool unit-tested before deploy; live Neon
+  proof recorded 26 Dec 2026 (/health database:postgres, SAMPLE totals
+  exact, upload→KPI→compute→export, reload persistence). One publish-day
+  test dataset ("publish-day test 26 Dec", 3 rows) remains in the live DB
+  until the owner sets ADMIN_CODE and deletes it — admin is fail-closed.
 - Dashboard auto-compute writes one history run per page load
   (by design; list capped at latest 200).
 

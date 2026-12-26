@@ -34,7 +34,7 @@ import { computeKpis } from '../lib/compute.mjs';
 import { StoreError, createMemoryStore, createPgStore } from '../lib/store.mjs';
 import { seedSample } from '../lib/seed-sample.mjs';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 // 5 MiB CSV cap + JSON envelope headroom.
 export const MAX_BODY_BYTES = MAX_BYTES + 1024 * 1024;
 // Abuse caps for anonymous creation (demo stays open, runaway growth

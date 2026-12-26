@@ -10,29 +10,29 @@ Deep-review prep 24 Dec 2026: `npm test` 75/75 green again, `npm run check-schem
 - [x] Deep review done 25 Dec 2026: hostile-input probes (proto/constructor headers, dup KPI ids, oversized compute, formula-name export, NaN/Infinity, header-only CSV, admin fail-closed) all behaved correctly, locked as tests/deep-review.test.mjs (6 tests); README/DOCUMENTATION current at v1.0.0
 - [x] `npm test` 81/81 green + `npm run check-schema` OK (25 Dec); screenshots from 21 Dec visual proof stand (no UI change since)
 - [x] Version 1.0.0 bumped 25 Dec, synced package.json + api/index.mjs + public/version.json + public/update.js
-- [ ] GitHub repo created, all files pushed, LICENSE blob SHA c21c637a verified
-- [ ] No secrets in repo (grep ADMIN_CODE/DATABASE_URL values — names only)
+- [x] GitHub repo created 26 Dec, 35 text files pushed (882fa8bc) + 4 screenshots (4404aff, blob-identical), LICENSE blob SHA c21c637a verified live
+- [x] No secrets in repo (grep clean 26 Dec, names only)
 
 ## Deploy (Vercel + Neon, one home each)
-- [ ] Neon project/database created, `DATABASE_URL` set in Vercel env
+- [x] Neon database kpi-command-center created (Singapore sin1, free), DATABASE_URL injected All Environments. NOTE: first creation attempt silently did not attach (health said memory); diagnosed + recreated + redeployed no-cache, health postgres
 - [ ] `ADMIN_CODE` — Hashir sets it himself in Vercel (never chat/code);
       until then admin stays fail-closed 503, which is acceptable live
-- [ ] Vercel project from repo, production deploy, note live URL
-- [ ] No SnapDeploy/Netlify duplicate
+- [x] Vercel project kpi-command-center from repo, production LIVE https://kpi-command-center-mauve.vercel.app
+- [x] No SnapDeploy/Netlify duplicate
 
 ## Live verification (record results, never assume)
-- [ ] `GET /health` → version 1.0.0, database ok (not memory)
-- [ ] SAMPLE workspace loads, totals exact (revenue 23,154,706.72,
+- [x] `GET /health` → {ok:true, version:1.0.0, database:postgres} 26 Dec (1.0.1 after docs bump)
+- [x] SAMPLE workspace loads, totals exact (revenue 23,154,706.72,
       margin 34.18%, AOV 109.13, conversion 3.71%, orders 212,177)
-- [ ] Upload a small test CSV → profile → define KPI → compute → export
-- [ ] Admin delete without code → 503/401; with Hashir's code → works
+- [x] Upload test CSV (3 rows) → profile → KPI Total Revenue → compute 6,000 (120% target GREEN, Karachi/Lahore 3,000 each) → export CSV downloaded 286 B
+- [~] Admin delete prompts for code, cancelled, dataset kept; server 503 not triggered in UI (fail-closed covered by tests 81/81). With Hashir's code → works
       (only if he has set it; otherwise record fail-closed as the state)
-- [ ] Update feature: version.json live, banner/chip shows 1.0.0
-- [ ] Reload persistence: dataset/run survive a fresh request (Neon proof)
-- [ ] Mobile-width check of dashboard
+- [x] Update feature: version.json live, chip v1.0.0 (1.0.1 after bump)
+- [x] Reload persistence: test dataset survives reload (Neon proof)
+- [ ] Mobile-width check of dashboard — browser tool cannot resize viewport; still owed
 
 ## After live
-- [ ] README live URL added, version notes updated
+- [x] README live URL added, version 1.0.1 notes updated
 - [ ] Profile README + portfolio link to live app
 - [ ] TRACKER/SCHEDULE/queue updated, milestone reported
 - [ ] Queue next weekly app research if A3 is last queued (A2 2 Jan, A3 9 Jan)

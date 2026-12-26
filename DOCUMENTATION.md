@@ -1,6 +1,7 @@
 # KPI Command Center — documentation
 
-Version 1.0.0 (25 Dec 2026 deep-review release prep). Publishes Sat 26 Dec 2026,
+Version 1.0.1 — LIVE Sat 26 Dec 2026 at https://kpi-command-center-mauve.vercel.app
+(Vercel + Neon Postgres Singapore, /health database:postgres verified).
 Vercel (one home) + Neon Postgres. Design history: `DESIGN.md`.
 
 ## Architecture
@@ -22,7 +23,7 @@ db/schema.sql      datasets, dataset_columns, dataset_rows (JSONB),
                    kpi_definitions, kpi_runs, kpi_run_values
 sample/            SAMPLE CSV (4,380 rows) + 6 governed KPIs (JSON)
 scripts/           generate-sample, check-schema, dev-server, visual-proof
-tests/             node --test suite (81/81 at v1.0.0)
+tests/             node --test suite (81/81)
 vercel.json        api/health rewrites, security headers incl. CSP
 ```
 
