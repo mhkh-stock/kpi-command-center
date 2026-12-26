@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI Command Center — governed KPIs from your CSV</title>
+<meta name="description" content="Upload a CSV, define governed KPIs once, and get a dashboard, trend, breakdown and export. Built-in SAMPLE workspace included.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="/favicon.svg" alt="" width="34" height="34">
+    <div>
+      <h1>KPI Command Center</h1>
+      <p class="tagline">Governed KPI definitions over your CSV data</p>
+    </div>
+  </div>
+  <div class="health" id="health" aria-live="polite">Checking service…</div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" class="tab active" data-view="dashboard">Dashboard</button>
+  <button type="button" class="tab" data-view="datasets">Datasets</button>
+  <button type="button" class="tab" data-view="kpis">KPI Definitions</button>
+  <button type="button" class="tab" data-view="history">History</button>
+</nav>
+
+<main>
+  <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <!-- Dashboard -->
+  <section id="view-dashboard" class="view">
+    <div class="controls card">
+      <label>Dataset
+        <select id="dash-dataset"></select>
+      </label>
+      <label>From <input type="date" id="dash-from"></label>
+      <label>To <input type="date" id="dash-to"></label>
+      <label>Grain
+        <select id="dash-grain">
+          <option value="day">Day</option>
+          <option value="week">Week</option>
+          <option value="month" selected>Month</option>
+        </select>
+      </label>
+      <button type="button" id="dash-run" class="primary">Compute KPIs</button>
+      <a id="dash-export" class="button" href="#" hidden>Export run CSV</a>
+    </div>
+    <p class="muted" id="dash-meta">Pick a dataset and compute. The built-in workspace is labelled SAMPLE everywhere — it is demo data, not real client data.</p>
+    <div id="dash-cards" class="cards"></div>
+    <div id="dash-detail"></div>
+  </section>
+
+  <!-- Datasets -->
+  <section id="view-datasets" class="view" hidden>
+    <div class="card">
+      <h2>Upload a dataset</h2>
+      <p class="muted">CSV text (Excel: Save As → CSV). Caps: 50,000 rows / 5 MB per dataset. Columns are profiled automatically.</p>
+      <label>Dataset name <input type="text" id="up-name" maxlength="120" placeholder="e.g. Monthly sales 2026"></label>
+      <label>CSV file <input type="file" id="up-file" accept=".csv,text/csv,text/plain"></label>
+      <label>…or paste CSV
+        <textarea id="up-csv" rows="6" spellcheck="false" placeholder="date,region,revenue&#10;2026-01-01,Punjab,12000"></textarea>
+      </label>
+      <button type="button" id="up-submit" class="primary">Upload dataset</button>
+    </div>
+    <div class="card">
+      <h2>Datasets</h2>
+      <div id="dataset-list"></div>
+    </div>
+    <div class="card" id="profile-card" hidden>
+      <h2 id="profile-title">Column profile</h2>
+      <div id="profile-table"></div>
+    </div>
+  </section>
+
+  <!-- KPI definitions -->
+  <section id="view-kpis" class="view" hidden>
+    <div class="card">
+      <h2>Define a governed KPI</h2>
+      <p class="muted">One definition per metric: formula over whitelisted columns only — no free-text SQL, ever. Duplicate names on a dataset are rejected.</p>
+      <div class="grid">
+        <label>Dataset <select id="kpi-dataset"></select></label>
+        <label>KPI name <input type="text" id="kpi-name" maxlength="80" placeholder="e.g. Total Revenue"></label>
+        <label>Aggregation
+          <select id="kpi-agg">
+            <option value="sum">Sum</option>
+            <option value="count">Count rows</option>
+            <option value="avg">Average</option>
+            <option value="min">Minimum</option>
+            <option value="max">Maximum</option>
+            <option value="ratio">Ratio (A ÷ B)</option>
+          </select>
+        </label>
+        <label>Measure column <select id="kpi-measure"></select></label>
+        <label id="kpi-den-wrap" hidden>Denominator column <select id="kpi-denominator"></select></label>
+        <label>Date column <select id="kpi-date"></select></label>
+        <label>Breakdown dimension <select id="kpi-dimension"></select></label>
+        <label>Default grain
+          <select id="kpi-grain">
+            <option value="day">Day</option>
+            <option value="week">Week</option>
+            <option value="month" selected>Month</option>
+          </select>
+        </label>
+        <label>Target (optional) <input type="number" id="kpi-target" step="any" placeholder="e.g. 25000000"></label>
+        <label>Unit <input type="text" id="kpi-unit" maxlength="20" placeholder="PKR / ratio / orders"></label>
+        <label>Owner <input type="text" id="kpi-owner" maxlength="80" placeholder="e.g. Finance"></label>
+      </div>
+      <label>Definition notes <textarea id="kpi-desc" rows="2" maxlength="500" placeholder="What this metric means, filters, caveats…"></textarea></label>
+      <button type="button" id="kpi-submit" class="primary">Save KPI definition</button>
+    </div>
+    <div class="card">
+      <h2>Governed catalogue</h2>
+      <label>Dataset <select id="kpi-list-dataset"></select></label>
+      <div id="kpi-list"></div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="view-history" class="view" hidden>
+    <div class="card">
+      <h2>Computation history</h2>
+      <p class="muted">Every compute run is logged with its period and grain, so numbers stay reproducible.</p>
+      <label>Dataset <select id="hist-dataset"></select></label>
+      <div id="run-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>KPI Command Center · SAMPLE data is labelled SAMPLE · Admin actions need the server admin code (fail-closed).</p>
+</footer>
+
+<script src="/app.js"></script>
+<script src="/update.js"></script>
+</body>
+</html>

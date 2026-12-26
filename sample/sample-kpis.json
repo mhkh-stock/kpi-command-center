@@ -1,0 +1,99 @@
+{
+  "sample": true,
+  "seed": 20261218,
+  "totals": {
+    "row_count": 4380,
+    "date_from": "2025-01-01",
+    "date_to": "2025-12-31",
+    "orders": 212177,
+    "units": 274000,
+    "customers": 190869,
+    "sessions": 5722717,
+    "revenue": 23154706.72,
+    "cost": 15240187.01,
+    "gross_profit": 7914519.71,
+    "margin_pct": 34.18,
+    "avg_order_value": 109.13,
+    "conversion_pct": 3.71
+  },
+  "kpis": [
+    {
+      "name": "Total Revenue",
+      "description": "SAMPLE: sum of revenue over the period.",
+      "aggregation": "sum",
+      "measure_column": "revenue",
+      "ratio_denominator_column": null,
+      "date_column": "date",
+      "dimension_column": "region",
+      "grain": "month",
+      "target_value": 25000000,
+      "unit": "PKR",
+      "owner": "SAMPLE"
+    },
+    {
+      "name": "Gross Margin %",
+      "description": "SAMPLE: gross profit per unit of revenue.",
+      "aggregation": "ratio",
+      "measure_column": "gross_profit",
+      "ratio_denominator_column": "revenue",
+      "date_column": "date",
+      "dimension_column": "category",
+      "grain": "month",
+      "target_value": 0.35,
+      "unit": "ratio",
+      "owner": "SAMPLE"
+    },
+    {
+      "name": "Average Order Value",
+      "description": "SAMPLE: revenue per order.",
+      "aggregation": "ratio",
+      "measure_column": "revenue",
+      "ratio_denominator_column": "orders",
+      "date_column": "date",
+      "dimension_column": "channel",
+      "grain": "month",
+      "target_value": 120,
+      "unit": "PKR",
+      "owner": "SAMPLE"
+    },
+    {
+      "name": "Conversion Rate",
+      "description": "SAMPLE: orders per session.",
+      "aggregation": "ratio",
+      "measure_column": "orders",
+      "ratio_denominator_column": "sessions",
+      "date_column": "date",
+      "dimension_column": "channel",
+      "grain": "month",
+      "target_value": 0.04,
+      "unit": "ratio",
+      "owner": "SAMPLE"
+    },
+    {
+      "name": "Total Orders",
+      "description": "SAMPLE: sum of orders over the period.",
+      "aggregation": "sum",
+      "measure_column": "orders",
+      "ratio_denominator_column": null,
+      "date_column": "date",
+      "dimension_column": "region",
+      "grain": "month",
+      "target_value": 220000,
+      "unit": "orders",
+      "owner": "SAMPLE"
+    },
+    {
+      "name": "Active Customers",
+      "description": "SAMPLE: sum of customers (daily aggregates, not unique people).",
+      "aggregation": "sum",
+      "measure_column": "customers",
+      "ratio_denominator_column": null,
+      "date_column": "date",
+      "dimension_column": "region",
+      "grain": "month",
+      "target_value": 200000,
+      "unit": "customers",
+      "owner": "SAMPLE"
+    }
+  ]
+}

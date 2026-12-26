@@ -1,0 +1,1 @@
+{"app": "KPI Command Center", "buildDate": "2026-12-25", "notes": "v1.0.0 release prep: deep review passed (hostile-input probes locked as regression tests), governed KPIs, SAMPLE workspace, admin fail-closed. Publishes 26 Dec 2026 on Vercel + Neon.", "version": "1.0.0"}
